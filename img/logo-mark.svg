@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <g transform="translate(80,80)">
+    <circle r="62" fill="none" stroke="#1B3A5F" stroke-width="2.2"/>
+    <circle cx="0" cy="-62" r="5.4" fill="#F2EFE9" stroke="#B08D2F" stroke-width="3"/>
+    <circle cx="62" cy="0" r="5.4" fill="#F2EFE9" stroke="#B08D2F" stroke-width="3"/>
+    <circle cx="0" cy="62" r="5.4" fill="#F2EFE9" stroke="#B08D2F" stroke-width="3"/>
+    <circle cx="-62" cy="0" r="5.4" fill="#F2EFE9" stroke="#B08D2F" stroke-width="3"/>
+    <text x="0" y="20" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="62" fill="#1B3A5F" letter-spacing="1">KL</text>
+  </g>
+</svg>

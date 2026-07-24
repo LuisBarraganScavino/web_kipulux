@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KipuLux — El pasaporte digital del lujo artesanal</title>
+<meta name="description" content="Identidad digital infalsificable para el lujo artesanal. Certificamos lo hecho a mano.">
+<meta property="og:title" content="KipuLux — El pasaporte digital del lujo artesanal">
+<meta property="og:description" content="Identidad digital infalsificable para el lujo artesanal. Certificamos lo hecho a mano.">
+<meta property="og:image" content="img/hero.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Inter:wght@300;400;500;600&display=swap&subset=latin,latin-ext" rel="stylesheet">
+<style>
+:root{
+  --ink:#1B3A5F;
+  --ink-deep:#12294A;
+  --bone:#F2EFE9;
+  --bone-dim:#DDD8CF;
+  --thread:#B08D2F;
+  --thread-lt:#D9B65A;
+  --clay:#8C4A32;
+  --rule:rgba(242,239,233,.14);
+  --rule-dk:rgba(27,58,95,.14);
+  --display:'Fraunces',Georgia,serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bone);color:var(--ink);font-family:var(--body);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---- knot rule: motivo de quipu ---- */
+.knot{display:flex;align-items:center;gap:0;height:1px;background:var(--rule-dk);position:relative;margin:0}
+.knot::before{content:"";position:absolute;left:0;width:7px;height:7px;border-radius:50%;background:var(--thread);top:-3px}
+
+/* ---- nav ---- */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(27,58,95,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.nav-in{max-width:1180px;margin:0 auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand img{height:36px;width:auto}
+.brand span{font-family:var(--display);font-weight:500;font-size:19px;color:var(--bone);letter-spacing:.02em}
+.lang{display:flex;gap:2px;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--bone-dim);font-family:var(--body);font-size:11.5px;letter-spacing:.1em;padding:6px 11px;cursor:pointer;transition:.25s}
+.lang button.on{background:var(--thread);color:var(--ink-deep);font-weight:600}
+.lang button:focus-visible{outline:2px solid var(--thread-lt);outline-offset:-2px}
+.nav-social{display:flex;gap:13px;align-items:center}
+.nav-social a{display:inline-flex;transition:.25s}
+.nav-social svg{width:16px;height:16px;fill:rgba(242,239,233,.6);transition:.25s}
+.nav-social a:hover svg{fill:var(--thread-lt)}
+.nav-social a:focus-visible{outline:2px solid var(--thread-lt);outline-offset:3px;border-radius:2px}
+@media(max-width:560px){.nav-social{display:none}}
+
+/* ---- hero ---- */
+header{position:relative;min-height:100svh;display:flex;align-items:flex-end;background:var(--ink-deep) url('img/hero.jpg') center/cover no-repeat;padding:0 0 clamp(48px,7vh,92px)}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,41,74,.72) 0%,rgba(18,41,74,.55) 45%,rgba(18,41,74,.93) 100%)}
+.hero-in{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 28px;width:100%}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--thread-lt);margin-bottom:22px;font-weight:500}
+h1{font-family:var(--display);font-weight:300;font-size:clamp(30px,5.2vw,60px);line-height:1.14;color:var(--bone);max-width:16ch;letter-spacing:-.015em}
+h1 b{font-weight:700;color:#fff;display:block}
+h1 em{font-style:normal;font-weight:700;color:var(--thread-lt);display:block}
+.hero-sub{margin-top:26px;max-width:44ch;color:var(--bone-dim);font-size:clamp(14.5px,1.5vw,17px);line-height:1.7}
+.hero-cta{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
+
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:2px;font-size:13.5px;font-weight:500;letter-spacing:.03em;text-decoration:none;transition:.25s;border:1px solid transparent}
+.btn-primary{background:var(--thread);color:var(--ink-deep)}
+.btn-primary:hover{background:var(--thread-lt)}
+.btn-ghost{border-color:rgba(242,239,233,.32);color:var(--bone)}
+.btn-ghost:hover{border-color:var(--thread-lt);color:var(--thread-lt)}
+.btn:focus-visible{outline:2px solid var(--thread-lt);outline-offset:3px}
+
+/* ---- sections ---- */
+section{padding:clamp(64px,9vw,116px) 0}
+.sec-label{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--thread);font-weight:600;margin-bottom:16px}
+h2{font-family:var(--display);font-weight:300;font-size:clamp(25px,3.6vw,42px);line-height:1.2;letter-spacing:-.012em;max-width:20ch}
+h2 b{font-weight:700}
+.lede{margin-top:20px;max-width:58ch;font-size:clamp(14.5px,1.4vw,16.5px);color:rgba(27,58,95,.76);line-height:1.72}
+
+/* problem */
+.dark{background:var(--ink);color:var(--bone)}
+.dark h2{color:var(--bone)}
+.dark .lede{color:var(--bone-dim)}
+.dark .sec-label{color:var(--thread-lt)}
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px;margin-top:52px;border-top:1px solid var(--rule)}
+.stat{padding:30px 26px 30px 0;border-right:1px solid var(--rule);position:relative}
+.stat:last-child{border-right:0}
+.stat::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--thread)}
+.stat .n{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.8vw,44px);color:var(--thread-lt);line-height:1;letter-spacing:-.02em}
+.stat .t{margin-top:12px;font-size:13.5px;color:var(--bone-dim);line-height:1.6;max-width:26ch}
+
+/* steps */
+.steps{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0}
+.step{padding:0 30px 0 26px;border-left:1px solid var(--rule-dk);position:relative}
+.step::before{content:"";position:absolute;top:0;left:-4px;width:7px;height:7px;border-radius:50%;background:var(--thread)}
+.step .k{font-family:var(--display);font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--thread);text-transform:uppercase}
+.step h3{font-family:var(--display);font-weight:500;font-size:20px;margin:12px 0 9px;letter-spacing:-.005em}
+.step p{font-size:14px;color:rgba(27,58,95,.72);line-height:1.68}
+
+/* demo video */
+.demo{margin:56px auto 0;max-width:840px}
+.demo video{width:100%;height:auto;display:block;border-radius:2px;background:var(--ink-deep)}
+.demo figcaption{margin-top:14px;font-size:13px;color:rgba(27,58,95,.62);text-align:center;font-style:italic}
+
+/* whitepaper form */
+.wp-form{margin-top:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px 20px;max-width:820px}
+.ff{display:flex;flex-direction:column;gap:7px}
+.ff-wide{grid-column:1/-1}
+.ff label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--thread);font-weight:500}
+.ff label .opt{text-transform:none;letter-spacing:0;color:#9a9a9a;font-weight:400}
+.ff input{font-family:var(--body);font-size:15px;font-weight:300;color:var(--ink);background:#fff;border:1px solid rgba(27,58,95,.2);border-radius:2px;padding:12px 14px;transition:.2s}
+.ff input:focus{outline:none;border-color:var(--thread);box-shadow:0 0 0 3px rgba(176,141,47,.12)}
+.ff input:invalid:not(:placeholder-shown){border-color:#B0553A}
+.consent{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding-top:4px}
+.consent input{width:19px;height:19px;margin-top:2px;accent-color:var(--thread);cursor:pointer;flex-shrink:0}
+.consent label{font-size:13.5px;color:rgba(27,58,95,.78);line-height:1.55;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:300}
+.wp-form button{border:0;cursor:pointer;font-family:var(--body)}
+.form-msg{margin-top:14px;font-size:13.5px;min-height:20px}
+.form-msg.ok{color:#1D7A55}
+.form-msg.err{color:#B0553A}
+
+/* split proof */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,76px);align-items:center}
+.split img{width:100%;height:auto;border-radius:2px;display:block}
+.frame{position:relative}
+.frame::after{content:"";position:absolute;inset:9px;border:1px solid rgba(242,239,233,.22);pointer-events:none}
+.frame-link{display:block;text-decoration:none;overflow:hidden}
+.frame-link img{transition:transform .5s ease}
+.frame-link:hover img{transform:scale(1.03)}
+.frame-tag{position:absolute;left:0;right:0;bottom:0;padding:26px 22px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(180deg,rgba(18,41,74,0) 0%,rgba(18,41,74,.88) 62%);z-index:2}
+.frame-logo{height:26px;width:auto;display:block}
+.frame-tag em{font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--thread-lt);font-weight:500;white-space:nowrap}
+.frame-link:hover .frame-tag em{color:#fff}
+.frame-link:focus-visible{outline:2px solid var(--thread-lt);outline-offset:4px}
+.proof-list{margin-top:30px;list-style:none}
+.proof-list li{padding:15px 0;border-top:1px solid var(--rule);display:flex;gap:18px;align-items:baseline}
+.proof-list .v{font-family:var(--display);font-weight:700;font-size:23px;color:var(--thread-lt);min-width:104px;letter-spacing:-.01em}
+.proof-list .d{font-size:14px;color:var(--bone-dim);line-height:1.6}
+
+/* unique */
+.chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-top:52px}
+.link{background:#fff;border:1px solid var(--rule-dk);border-radius:2px;padding:28px 24px;position:relative}
+.link .lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--thread);font-weight:600}
+.link h3{font-family:var(--display);font-weight:500;font-size:19px;margin:11px 0 9px}
+.link p{font-size:13.5px;color:rgba(27,58,95,.72);line-height:1.65}
+.verdict{margin-top:34px;font-family:var(--display);font-size:clamp(17px,2.1vw,23px);font-weight:500;line-height:1.45;max-width:34ch;color:var(--ink)}
+
+/* craft strip */
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover;display:block;filter:saturate(.92)}
+.strip-link{display:block;position:relative;overflow:hidden}
+.strip-link img{transition:transform .5s ease,filter .4s ease}
+.strip-link:hover img{transform:scale(1.04);filter:saturate(1)}
+.strip-link:focus-visible{outline:2px solid var(--thread);outline-offset:-3px}
+
+/* contact */
+.contact{text-align:left}
+.contact h2{max-width:24ch}
+.contact-cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.social{margin-top:34px;display:flex;gap:14px;align-items:center}
+.social a{width:42px;height:42px;border:1px solid rgba(242,239,233,.22);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;transition:.25s}
+.social a:hover{border-color:var(--thread-lt);background:rgba(217,182,90,.1)}
+.social a:focus-visible{outline:2px solid var(--thread-lt);outline-offset:3px}
+.social svg{width:17px;height:17px;fill:var(--bone-dim);transition:.25s}
+.social a:hover svg{fill:var(--thread-lt)}
+footer{padding:34px 0 46px;margin-top:40px;border-top:1px solid var(--rule);font-size:12.5px;color:rgba(242,239,233,.5);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+footer a{color:rgba(242,239,233,.6);text-decoration:none}
+footer a:hover{color:var(--thread-lt)}
+
+[data-en]{display:none}
+html[lang="en"] [data-es]{display:none}
+html[lang="en"] [data-en]{display:revert}
+
+@media(max-width:840px){
+  .split{grid-template-columns:1fr}
+  .stat{border-right:0;border-bottom:1px solid var(--rule);padding-right:0}
+  .stat:last-child{border-bottom:0}
+  .step{border-left:0;border-top:1px solid var(--rule-dk);padding:26px 0 0;margin-top:8px}
+  .step::before{top:-4px;left:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#top"><img src="img/logo-nav.svg" alt=""><span>KipuLux</span></a>
+    <div style="display:flex;align-items:center;gap:16px">
+      <div class="nav-social" aria-label="Redes sociales">
+        <a href="https://www.linkedin.com/company/kipulux/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 5.5a2.44 2.44 0 1 1-4.88 0 2.44 2.44 0 0 1 4.88 0ZM2.4 21.5h4.2V8.9H2.4v12.6Zm7.3-12.6h4.02v1.72h.06c.56-1.02 1.93-2.1 3.97-2.1 4.25 0 5.03 2.66 5.03 6.12v6.86h-4.19v-6.08c0-1.45-.03-3.32-2.09-3.32-2.1 0-2.42 1.58-2.42 3.21v6.19H9.7V8.9Z"/></svg></a>
+        <a href="https://x.com/KipuLuxury" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.53 3h3.14l-6.86 7.84L21.9 21h-6.31l-4.95-6.47L4.98 21H1.84l7.34-8.39L2.1 3h6.47l4.47 5.91L17.53 3Zm-1.1 16.13h1.74L7.66 4.78H5.79l10.64 14.35Z"/></svg></a>
+        <a href="https://www.youtube.com/@KipuLuxury" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.98a2.78 2.78 0 0 0-1.95-1.97C18.88 4.55 12 4.55 12 4.55s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.98C1 8.7 1 12.28 1 12.28s0 3.58.46 5.3a2.78 2.78 0 0 0 1.95 1.97c1.71.45 8.59.45 8.59.45s6.88 0 8.59-.45a2.78 2.78 0 0 0 1.95-1.97c.46-1.72.46-5.3.46-5.3s0-3.58-.46-5.3ZM9.75 15.56V9l5.75 3.28-5.75 3.28Z"/></svg></a>
+        <a href="https://wa.me/51975002719?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20KipuLux" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.1c-.24.68-1.2 1.26-1.97 1.42-.53.11-1.21.2-3.52-.75-2.95-1.22-4.85-4.22-5-4.41-.14-.2-1.19-1.58-1.19-3.02s.75-2.14 1.02-2.44c.27-.29.58-.37.78-.37.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.02.9 2.17.07.15.12.32.02.51-.09.2-.14.32-.28.49-.14.17-.29.38-.42.51-.14.14-.28.29-.12.57.16.29.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.27.14.43.12.59-.07.16-.2.68-.79.86-1.07.18-.27.36-.22.61-.13.24.09 1.55.73 1.82.86.27.14.44.2.51.31.06.12.06.68-.18 1.35Z"/></svg></a>
+      </div>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button id="btn-es" class="on" onclick="setLang('es')">ES</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="hero-in">
+    <p class="eyebrow"><span data-es>El pasaporte digital del lujo artesanal</span><span data-en>The digital passport for artisanal luxury</span></p>
+    <h1 data-es>Cada pieza lleva horas de trabajo.<b>Ninguna podía probar que era auténtica.</b><em>Hasta ahora.</em></h1>
+    <h1 data-en>Every piece holds hours of work.<b>None could prove it was authentic.</b><em>Until now.</em></h1>
+    <p class="hero-sub" data-es>KipuLux le da a cada producto hecho a mano una identidad digital imposible de falsificar. El comprador acerca su celular y confirma quién lo hizo, con qué y cuándo.</p>
+    <p class="hero-sub" data-en>KipuLux gives every handmade product a digital identity that cannot be forged. The buyer taps their phone and confirms who made it, with what, and when.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#contacto"><span data-es>Hablemos de tu marca</span><span data-en>Let's talk about your brand</span></a>
+      <a class="btn btn-ghost" href="#como"><span data-es>Cómo funciona</span><span data-en>How it works</span></a>
+    </div>
+  </div>
+</header>
+
+<section class="dark">
+  <div class="wrap">
+    <p class="sec-label"><span data-es>El problema</span><span data-en>The problem</span></p>
+    <h2 data-es>La copia se lleva <b>el valor del oficio</b></h2>
+    <h2 data-en>The copy takes away <b>the value of the craft</b></h2>
+    <p class="lede" data-es>La esencia del lujo es el trabajo hecho a mano por artesanos expertos. Pero cuando la pieza sale de la tienda, nadie puede probar que es auténtica.</p>
+    <p class="lede" data-en>The essence of luxury is work made by hand by expert artisans. But once the piece leaves the store, no one can prove it is authentic.</p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="n">US$ 450<span style="font-size:.52em;font-weight:300"> mil MM</span></div>
+        <p class="t" data-es>mueve la falsificación de lujo cada año en el mundo.</p>
+        <p class="t" data-en>moved by luxury counterfeiting worldwide every year.</p>
+      </div>
+      <div class="stat">
+        <div class="n">62%</div>
+        <p class="t" data-es>de lo incautado es cuero, ropa y calzado (OCDE).</p>
+        <p class="t" data-en>of everything seized is leather, clothing and footwear (OECD).</p>
+      </div>
+      <div class="stat">
+        <div class="n" data-es>Cero</div>
+        <div class="n" data-en>Zero</div>
+        <p class="t" data-es>trazabilidad real: etiquetas y códigos QR se copian con facilidad.</p>
+        <p class="t" data-en>real traceability: labels and QR codes are easily copied.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <p class="sec-label"><span data-es>La solución</span><span data-en>The solution</span></p>
+    <h2 data-es>El producto <b>se autentica solo</b></h2>
+    <h2 data-en>The product <b>authenticates itself</b></h2>
+    <p class="lede" data-es>Los incas registraban su información en <b>kipus</b>: nudos que nadie podía alterar. KipuLux une ese registro ancestral con el lujo hecho a mano de hoy: <b>kipu</b> + <b>luxury</b>.</p>
+    <p class="lede" data-en>The Incas recorded their information in <b>quipus</b>: knots no one could alter. KipuLux joins that ancestral record with today's handmade luxury: <b>kipu</b> + <b>luxury</b>.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="k" data-es>Sello</div><div class="k" data-en>Seal</div>
+        <h3 data-es>Invisible, desde fábrica</h3><h3 data-en>Invisible, from the factory</h3>
+        <p data-es>Se integra durante la fabricación. No altera el diseño ni los materiales de la pieza.</p>
+        <p data-en>Embedded during manufacturing. It does not alter the design or materials of the piece.</p>
+      </div>
+      <div class="step">
+        <div class="k" data-es>Toque</div><div class="k" data-en>Tap</div>
+        <h3 data-es>Un gesto, dos segundos</h3><h3 data-en>One gesture, two seconds</h3>
+        <p data-es>El comprador acerca su celular, como en un pago sin contacto. Sin apps ni claves.</p>
+        <p data-en>The buyer taps their phone, like a contactless payment. No apps, no passwords.</p>
+      </div>
+      <div class="step">
+        <div class="k" data-es>Registro</div><div class="k" data-en>Record</div>
+        <h3 data-es>Historia inalterable</h3><h3 data-en>An unalterable story</h3>
+        <p data-es>Quién la hizo, con qué materiales y cuándo. Guardado para siempre, imposible de editar.</p>
+        <p data-en>Who made it, with what materials, and when. Stored forever, impossible to edit.</p>
+      </div>
+    </div>
+
+    <figure class="demo">
+      <video src="img/demo.mp4" poster="img/demo-poster.jpg" controls playsinline preload="none" muted loop></video>
+      <figcaption data-es>Verificación real de un producto Alda. Sin apps, sin claves: solo acercar el celular.</figcaption>
+      <figcaption data-en>A real Alda product being verified. No apps, no passwords: just tap the phone.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap split">
+    <div>
+      <p class="sec-label"><span data-es>No es una idea</span><span data-en>Not an idea</span></p>
+      <h2 data-es>Funcionando <b>desde mayo de 2026</b></h2>
+      <h2 data-en>Working <b>since May 2026</b></h2>
+      <p class="lede" data-es>Alda, casa peruana de cuero de lujo discreto fundada en 1972, es nuestro primer cliente. Cualquiera puede tomar hoy un producto Alda y verificarlo con su propio celular.</p>
+      <p class="lede" data-en>Alda, a Peruvian quiet luxury leather house founded in 1972, is our first client. Anyone can pick up an Alda product today and verify it with their own phone.</p>
+      <ul class="proof-list">
+        <li><span class="v">100%</span><span class="d" data-es>de los productos nuevos de Alda salen de fábrica con el sello.</span><span class="d" data-en>of Alda's new products leave the factory with the seal.</span></li>
+        <li><span class="v">1972</span><span class="d" data-es>año de fundación de Alda: más de cincuenta años de oficio.</span><span class="d" data-en>Alda's founding year: over fifty years of craft.</span></li>
+        <li><span class="v" data-es>2.º puesto</span><span class="v" data-en>2nd place</span><span class="d" data-es>en el VI PoB Hackathon de Syscoin, validación técnica independiente.</span><span class="d" data-en>at Syscoin's VI PoB Hackathon, independent technical validation.</span></li>
+      </ul>
+    </div>
+    <a class="frame frame-link" href="https://www.alda.com.pe" target="_blank" rel="noopener">
+      <img src="img/alda-showroom.jpg" alt="Showroom de Alda en Lima">
+      <span class="frame-tag">
+        <img src="img/alda-logo.png" alt="Alda" class="frame-logo">
+        <em data-es>Visitar la tienda</em><em data-en>Visit the store</em>
+      </span>
+    </a>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sec-label"><span data-es>Lo que nadie más ofrece</span><span data-en>What no one else offers</span></p>
+    <h2 data-es>Autenticidad con <b>respaldo legal</b></h2>
+    <h2 data-en>Authenticity with <b>legal backing</b></h2>
+    <p class="lede" data-es>Todos los sistemas del mercado prueban algo técnico. El nuestro prueba algo legal: el certificado de cada pieza queda vinculado a su factura oficial.</p>
+    <p class="lede" data-en>Every system on the market proves something technical. Ours proves something legal: each piece's certificate is linked to its official invoice.</p>
+    <div class="chain">
+      <div class="link">
+        <div class="lbl" data-es>Uno</div><div class="lbl" data-en>One</div>
+        <h3 data-es>La pieza física</h3><h3 data-en>The physical piece</h3>
+        <p data-es>Hecha a mano, con su sello de seguridad integrado desde el origen.</p>
+        <p data-en>Handmade, with its security seal embedded from the start.</p>
+      </div>
+      <div class="link">
+        <div class="lbl" data-es>Dos</div><div class="lbl" data-en>Two</div>
+        <h3 data-es>Su certificado digital</h3><h3 data-en>Its digital certificate</h3>
+        <p data-es>Identidad única guardada en un registro que nadie puede alterar.</p>
+        <p data-en>A unique identity stored in a record no one can alter.</p>
+      </div>
+      <div class="link">
+        <div class="lbl" data-es>Tres</div><div class="lbl" data-en>Three</div>
+        <h3 data-es>Su factura oficial</h3><h3 data-en>Its official invoice</h3>
+        <p data-es>Vinculada al registro tributario: prueba legal, no solo criptográfica.</p>
+        <p data-en>Linked to the tax record: legal proof, not just cryptographic.</p>
+      </div>
+    </div>
+    <p class="verdict" data-es>Y cada reventa devuelve una regalía a la marca. La protección deja de ser un costo y se vuelve rentabilidad.</p>
+    <p class="verdict" data-en>And every resale returns a royalty to the brand. Protection stops being a cost and becomes profit.</p>
+  </div>
+</section>
+
+<section id="whitepaper"><div class="wrap">
+  <p class="sec-label"><span data-es>Documentación</span><span data-en>Documentation</span></p>
+  <h2 data-es>Conozca el protocolo <b>en profundidad</b></h2>
+  <h2 data-en>Explore the protocol <b>in depth</b></h2>
+  <p class="lede" data-es>Nuestro whitepaper detalla la arquitectura técnica, el modelo de negocio, el marco institucional y la herencia del quipu que da origen a KipuLux. Déjenos sus datos y le enviaremos una copia.</p>
+  <p class="lede" data-en>Our whitepaper details the technical architecture, business model, institutional framework and the quipu heritage behind KipuLux. Leave your details and we'll send you a copy.</p>
+
+  <form class="wp-form" id="wpForm" novalidate>
+    <div class="ff">
+      <label for="f-nombre" data-es>Nombre y apellido</label><label for="f-nombre" data-en>Full name</label>
+      <input type="text" id="f-nombre" name="nombre" required autocomplete="name">
+    </div>
+    <div class="ff">
+      <label for="f-email" data-es>Correo electrónico</label><label for="f-email" data-en>Email address</label>
+      <input type="email" id="f-email" name="email" required autocomplete="email">
+    </div>
+    <div class="ff">
+      <label for="f-tel" data-es>Número de celular</label><label for="f-tel" data-en>Mobile number</label>
+      <input type="tel" id="f-tel" name="celular" required autocomplete="tel" placeholder="+51 999 999 999">
+    </div>
+    <div class="ff ff-wide">
+      <label for="f-empresa" data-es>Marca o empresa <span class="opt">(opcional)</span></label><label for="f-empresa" data-en>Brand or company <span class="opt">(optional)</span></label>
+      <input type="text" id="f-empresa" name="empresa" autocomplete="organization">
+    </div>
+    <div class="consent ff-wide">
+      <input type="checkbox" id="f-ok" name="consentimiento" required>
+      <label for="f-ok" data-es>Autorizo el uso de mis datos para recibir el whitepaper y ser contactado por el equipo de KipuLux para conocer mi interés en la solución.</label>
+      <label for="f-ok" data-en>I authorize the use of my data to receive the whitepaper and to be contacted by the KipuLux team regarding my interest in the solution.</label>
+    </div>
+    <div class="ff-wide">
+      <button type="submit" class="btn btn-primary"><span data-es>Descargar el whitepaper</span><span data-en>Download the whitepaper</span></button>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+</div></section>
+
+<div class="strip">
+  <img src="img/craft1.jpg" alt="Artesano cortando cuero a mano">
+  <img src="img/craft2.jpg" alt="Detalle del trabajo manual sobre el cuero">
+  <img src="img/craft3.jpg" alt="Costura a mano de una pieza de cuero">
+</div>
+
+<section class="dark contact" id="contacto">
+  <div class="wrap">
+    <p class="sec-label"><span data-es>Conversemos</span><span data-en>Let's talk</span></p>
+    <h2 data-es>Si su marca vive de <b>lo hecho a mano</b>, protejamos su valor</h2>
+    <h2 data-en>If your brand lives on <b>handmade work</b>, let's protect it</h2>
+    <p class="lede" data-es>Trabajamos con marcas de lujo artesanal, talleres y pymes: cuero, textiles, joyería y más. Escríbanos y coordinamos una demostración en vivo.</p>
+    <p class="lede" data-en>We work with artisanal luxury brands, workshops and small manufacturers: leather, textiles, jewelry and more. Write to us and we'll arrange a live demonstration.</p>
+    <div class="contact-cta">
+      <a class="btn btn-primary" href="https://wa.me/51975002719?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20KipuLux" target="_blank" rel="noopener"><span data-es>Escribir por WhatsApp</span><span data-en>Message on WhatsApp</span></a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/company/kipulux/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <div class="social" aria-label="Redes sociales">
+      <a href="https://www.linkedin.com/company/kipulux/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 5.5a2.44 2.44 0 1 1-4.88 0 2.44 2.44 0 0 1 4.88 0ZM2.4 21.5h4.2V8.9H2.4v12.6Zm7.3-12.6h4.02v1.72h.06c.56-1.02 1.93-2.1 3.97-2.1 4.25 0 5.03 2.66 5.03 6.12v6.86h-4.19v-6.08c0-1.45-.03-3.32-2.09-3.32-2.1 0-2.42 1.58-2.42 3.21v6.19H9.7V8.9Z"/></svg>
+      </a>
+      <a href="https://x.com/KipuLuxury" target="_blank" rel="noopener" aria-label="X">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.53 3h3.14l-6.86 7.84L21.9 21h-6.31l-4.95-6.47L4.98 21H1.84l7.34-8.39L2.1 3h6.47l4.47 5.91L17.53 3Zm-1.1 16.13h1.74L7.66 4.78H5.79l10.64 14.35Z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@KipuLuxury" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.98a2.78 2.78 0 0 0-1.95-1.97C18.88 4.55 12 4.55 12 4.55s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.98C1 8.7 1 12.28 1 12.28s0 3.58.46 5.3a2.78 2.78 0 0 0 1.95 1.97c1.71.45 8.59.45 8.59.45s6.88 0 8.59-.45a2.78 2.78 0 0 0 1.95-1.97c.46-1.72.46-5.3.46-5.3s0-3.58-.46-5.3ZM9.75 15.56V9l5.75 3.28-5.75 3.28Z"/></svg>
+      </a>
+      <a href="https://wa.me/51975002719?text=Hola%2C%20deseo%20informaci%C3%B3n%20sobre%20KipuLux" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm5.8 14.1c-.24.68-1.2 1.26-1.97 1.42-.53.11-1.21.2-3.52-.75-2.95-1.22-4.85-4.22-5-4.41-.14-.2-1.19-1.58-1.19-3.02s.75-2.14 1.02-2.44c.27-.29.58-.37.78-.37.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.02.9 2.17.07.15.12.32.02.51-.09.2-.14.32-.28.49-.14.17-.29.38-.42.51-.14.14-.28.29-.12.57.16.29.71 1.17 1.53 1.9 1.05.94 1.94 1.23 2.22 1.37.27.14.43.12.59-.07.16-.2.68-.79.86-1.07.18-.27.36-.22.61-.13.24.09 1.55.73 1.82.86.27.14.44.2.51.31.06.12.06.68-.18 1.35Z"/></svg>
+      </a>
+    </div>
+    <footer>
+      <span style="display:flex;align-items:center;gap:11px"><img src="img/logo-nav.svg" alt="" style="height:30px;width:auto;opacity:.8">© 2026 KipuLux · Kipu Luxury · Lima, Perú</span>
+      <span data-es>La tecnología autentica. El registro recuerda. El valor permanece.</span>
+      <span data-en>Technology authenticates. The record remembers. Value persists.</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+/* ============================================================
+   CONFIGURACIÓN DEL FORMULARIO
+   Reemplace ENDPOINT por su URL de Formspree, Getform o similar.
+   Ej. Formspree: https://formspree.io/f/xxxxxxx
+   Mientras esté vacío, el formulario abre WhatsApp con los datos.
+   ============================================================ */
+var ENDPOINT = "https://formspree.io/f/mqerydkb";
+var WHATSAPP = "51975002719";
+var WHITEPAPER_ES = "KipuLux_Whitepaper.pdf";
+var WHITEPAPER_EN = "KipuLux_Whitepaper_EN.pdf";
+
+document.getElementById('wpForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var f = e.target, msg = document.getElementById('formMsg');
+  var en = document.documentElement.lang === 'en';
+  if(!f.checkValidity()){
+    msg.className='form-msg err';
+    msg.textContent = en ? 'Please complete all required fields.' : 'Por favor complete todos los campos requeridos.';
+    f.reportValidity();
+    return;
+  }
+  var d = {
+    "Nombre": f.nombre.value.trim(),
+    "Correo": f.email.value.trim(),
+    "Celular": f.celular.value.trim(),
+    "Marca o empresa": f.empresa.value.trim() || '—',
+    "Autoriza contacto": 'Sí',
+    "Idioma solicitado": en ? 'Inglés' : 'Español',
+    "Origen": 'kipulux.com',
+    "_subject": "Nueva descarga del whitepaper — " + f.nombre.value.trim(),
+    "email": f.email.value.trim()
+  };
+  msg.className='form-msg';
+  msg.textContent = en ? 'Sending…' : 'Enviando…';
+
+  function ok(){
+    msg.className='form-msg ok';
+    msg.textContent = en ? 'Thank you. Your download is starting and we will be in touch shortly.'
+                         : 'Gracias. Su descarga está comenzando y nos pondremos en contacto pronto.';
+    f.reset();
+    var a=document.createElement('a');
+    a.href = en ? WHITEPAPER_EN : WHITEPAPER_ES;
+    a.download=''; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  if(ENDPOINT){
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){ if(r.ok){ok();} else {throw new Error();} })
+      .catch(function(){
+        msg.className='form-msg err';
+        msg.textContent = en ? 'Something went wrong. Please write to us on WhatsApp.'
+                             : 'Ocurrió un problema. Por favor escríbanos por WhatsApp.';
+      });
+  } else {
+    var txt = (en ? 'Whitepaper request — ' : 'Solicitud de whitepaper — ')
+      + d.nombre + ' | ' + d.email + ' | ' + d.celular + ' | ' + d.empresa;
+    window.open('https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(txt),'_blank','noopener');
+    ok();
+  }
+});
+
+function setLang(l){
+  document.documentElement.lang=l;
+  document.getElementById('btn-es').classList.toggle('on',l==='es');
+  document.getElementById('btn-en').classList.toggle('on',l==='en');
+  try{localStorage.setItem('kx-lang',l)}catch(e){}
+  document.title = l==='en'
+    ? 'KipuLux — The digital passport for artisanal luxury'
+    : 'KipuLux — El pasaporte digital del lujo artesanal';
+}
+(function(){
+  var saved=null;
+  try{saved=localStorage.getItem('kx-lang')}catch(e){}
+  var nav=(navigator.language||'es').slice(0,2);
+  setLang(saved || (nav==='en'?'en':'es'));
+})();
+</script>
+</body>
+</html>
